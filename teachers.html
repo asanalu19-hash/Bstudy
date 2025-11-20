@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OnlineCampus — Преподаватели</title>
+  <meta name="description" content="Преподаватели платформы OnlineCampus — специалисты в области программирования и веб-разработки.">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      color-scheme: dark;
+      color: #e6eef8;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#071021);min-height:100vh;line-height:1.45}
+    .container{max-width:1200px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav{display:flex;gap:14px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+    nav a:hover{color:white;background:var(--glass)}
+
+    h1{text-align:center;margin:20px 0}
+    .teachers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .teacher{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.05);text-align:center}
+    .teacher img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+    .teacher h3{margin:6px 0 4px}
+    .teacher p{margin:0;color:var(--muted);font-size:14px}
+    .contact{margin-top:8px;font-size:13px;color:var(--muted)}
+    footer{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">OC</div>
+        <div>
+          <div style="font-weight:700">OnlineCampus</div>
+          <div style="font-size:12px;color:var(--muted)">Дистанционное обучение</div>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="teachers.html">Преподаватели</a>
+        <a href="schedule.html">Расписание</a>
+        <a href="register.html">Регистрация</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Наши преподаватели</h1>
+      <div class="teachers">
+        <article class="teacher">
+          <img src="https://images.unsplash.com/photo-1603415526960-f7e0328b29d6?w=800&q=60&auto=format&fit=crop" alt="Преподаватель HTML/CSS">
+          <h3>Алексей Иванов</h3>
+          <p>Основы веб-программирования</p>
+          <p>5 лет опыта в разработке сайтов, эксперт по HTML и CSS.</p>
+          <div class="contact">📧 alexey@onlinecampus.kz</div>
+        </article>
+
+        <article class="teacher">
+          <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=800&q=60&auto=format&fit=crop" alt="Преподаватель Python">
+          <h3>Марина Ким</h3>
+          <p>Основы Python</p>
+          <p>Специалист по анализу данных и машинному обучению, преподаёт Python более 6 лет.</p>
+          <div class="contact">📧 marina@onlinecampus.kz</div>
+        </article>
+
+        <article class="teacher">
+          <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=800&q=60&auto=format&fit=crop" alt="Преподаватель JavaScript">
+          <h3>Дмитрий Орлов</h3>
+          <p>Основы JavaScript</p>
+          <p>Frontend-разработчик с 8-летним опытом. Учит JS, DOM и современные фреймворки.</p>
+          <div class="contact">📧 dmitry@onlinecampus.kz</div>
+        </article>
+
+        <article class="teacher">
+          <img src="https://images.unsplash.com/photo-1590650046871-92c887180603?w=800&q=60&auto=format&fit=crop" alt="Преподаватель технологий программирования">
+          <h3>Айгуль Тлеуова</h3>
+          <p>Технология программирования</p>
+          <p>Доцент кафедры информатики. Опыт преподавания и проектирования ПО — 10 лет.</p>
+          <div class="contact">📧 aigul@onlinecampus.kz</div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2025 OnlineCampus — команда профессиональных преподавателей.</p>
+    </footer>
+  </div>
+</body>
+</html>

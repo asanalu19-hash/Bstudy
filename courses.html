@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OnlineCampus — Курсы</title>
+  <meta name="description" content="Каталог курсов дистанционного обучения на платформе OnlineCampus.">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      color-scheme: dark;
+      color: #e6eef8;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#071021);min-height:100vh;line-height:1.45}
+    .container{max-width:1200px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav{display:flex;gap:14px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+    nav a:hover{color:white;background:var(--glass)}
+
+    h1{text-align:center;margin:20px 0}
+    .filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+    .filters button{background:var(--card);border:1px solid rgba(255,255,255,0.05);color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer}
+    .filters button:hover{background:var(--accent);color:#fff}
+
+    .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .course{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.05)}
+    .course img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+    .course h3{margin:10px 0 6px}
+    .meta{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+    .details{margin-top:8px;font-size:14px;color:var(--muted)}
+
+    footer{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);text-align:center}
+  </style>
+  <script>
+    function filterCourses(category){
+      const courses=document.querySelectorAll('.course');
+      courses.forEach(course=>{
+        if(category==='all'||course.dataset.category===category){course.style.display='block';}
+        else{course.style.display='none';}
+      });
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">OC</div>
+        <div>
+          <div style="font-weight:700">OnlineCampus</div>
+          <div style="font-size:12px;color:var(--muted)">Дистанционное обучение</div>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="teachers.html">Преподаватели</a>
+        <a href="schedule.html">Расписание</a>
+        <a href="register.html">Регистрация</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Каталог курсов</h1>
+      <div class="filters">
+        <button onclick="filterCourses('all')">Все</button>
+        <button onclick="filterCourses('web')">Веб</button>
+        <button onclick="filterCourses('python')">Python</button>
+        <button onclick="filterCourses('js')">JavaScript</button>
+        <button onclick="filterCourses('tech')">Технологии</button>
+      </div>
+
+      <div class="courses">
+        <article class="course" data-category="web">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=60&auto=format&fit=crop" alt="Основы веб программирования">
+          <h3>Основы веб программирования</h3>
+          <div class="meta"><span>15 недель</span><span>Начальный уровень</span></div>
+          <div class="details">Изучение HTML и CSS, создание простых сайтов, основы адаптивного дизайна.</div>
+        </article>
+
+        <article class="course" data-category="web">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=60&auto=format&fit=crop" alt="Введение в веб языки программирования">
+          <h3>Введение в веб языки программирования</h3>
+          <div class="meta"><span>15 недель</span><span>Средний уровень</span></div>
+          <div class="details">Работа с HTML5, CSS3, введение в JS и Python, создание интерактивных страниц.</div>
+        </article>
+
+        <article class="course" data-category="tech">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=60&auto=format&fit=crop" alt="Технология программирования">
+          <h3>Технология программирования</h3>
+          <div class="meta"><span>15 недель</span><span>Продвинутый уровень</span></div>
+          <div class="details">Изучение алгоритмов, структур данных, ООП и принципов проектирования кода.</div>
+        </article>
+
+        <article class="course" data-category="python">
+          <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?w=800&q=60&auto=format&fit=crop" alt="Основы Python">
+          <h3>Основы Python</h3>
+          <div class="meta"><span>15 недель</span><span>Начальный уровень</span></div>
+          <div class="details">Изучение синтаксиса Python, переменных, циклов, функций, а также основ работы с файлами.</div>
+        </article>
+
+        <article class="course" data-category="js">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=60&auto=format&fit=crop" alt="Основы JavaScript">
+          <h3>Основы JavaScript</h3>
+          <div class="meta"><span>15 недель</span><span>Начальный уровень</span></div>
+          <div class="details">Базовые принципы JS: переменные, функции, DOM, события, основы взаимодействия с пользователем.</div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2025 OnlineCampus — все программы обучения проходят 15 недель.</p>
+    </footer>
+  </div>
+</body>
+</html>

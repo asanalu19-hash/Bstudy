@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OnlineCampus — единый сайт</title>
+  <meta name="description" content="OnlineCampus — обучающая платформа. Все разделы в одном файле." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+      --max-w:1200px; color-scheme: dark; color:#e6eef8; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#071021);min-height:100vh}
+    .wrap{max-width:var(--max-w);margin:0 auto;padding:20px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:grid;place-items:center;font-weight:700}
+    nav{display:flex;gap:8px;align-items:center}
+    nav button{background:transparent;border:0;color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer}
+    nav button.active, nav button:hover{background:var(--glass);color:#fff}
+    .cta{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#021025;padding:8px 12px;border-radius:10px;font-weight:600}
+
+    /* Layout */
+    main{margin-top:18px}
+    section{display:none}
+    section.active{display:block}
+
+    /* Shared styles for sections */
+    .hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:12px}
+    .hero h1{margin:0 0 8px}
+    .hero p{color:var(--muted);margin:0 0 12px}
+
+    .grid-2{display:grid;grid-template-columns:1fr 320px;gap:16px}
+
+    /* Courses */
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .filters button{background:var(--card);border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:8px 10px;border-radius:8px;cursor:pointer}
+    .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .course{background:var(--card);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .course img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+    .meta{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+
+    /* Teachers */
+    .teachers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .teacher{background:var(--card);padding:12px;border-radius:12px;text-align:center}
+    .teacher img{width:110px;height:110px;border-radius:50%;object-fit:cover;margin:0 auto 8px}
+
+    /* Schedule */
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .tab-btn{background:var(--card);border:1px solid rgba(255,255,255,0.05);padding:8px 14px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .tab-btn.active{background:var(--accent);color:white}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{border:1px solid rgba(255,255,255,0.07);padding:8px;text-align:left}
+    th{background:var(--glass)}
+    tr.current{background:rgba(124,58,237,0.18)}
+
+    /* Forms */
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    button.primary{background:var(--accent);border:0;padding:10px 12px;border-radius:8px;color:white;cursor:pointer}
+
+    /* Footer */
+    footer{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);text-align:center}
+
+    @media(max-width:900px){.hero{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">OC</div>
+        <div>
+          <div style="font-weight:700">OnlineCampus</div>
+          <div style="font-size:12px;color:var(--muted)">Дистанционное обучение</div>
+        </div>
+      </div>
+
+      <nav aria-label="Главная навигация">
+        <button data-section="home" class="nav-btn active">Главная</button>
+        <button data-section="courses" class="nav-btn">Курсы</button>
+        <button data-section="teachers" class="nav-btn">Преподаватели</button>
+        <button data-section="schedule" class="nav-btn">Расписание</button>
+        <button data-section="auth" class="nav-btn">Вход/Регистрация</button>
+        <button data-section="contacts" class="nav-btn">Контакты</button>
+        <a href="#" class="cta">Подписаться</a>
+        <a href="admin.html" target="_blank">Админ</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section id="home" class="active">
+        <div class="hero">
+          <div>
+            <h1>Дистанционное обучение — все программы 15 недель</h1>
+            <p>Короткие практические курсы, персональные наставники и итоговый проект для каждого направления.</p>
+            <div style="margin-top:12px">
+              <input id="globalSearch" placeholder="Поиск курсов по названию или теме" style="padding:10px;border-radius:8px;width:60%;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit">
+              <button class="primary" onclick="goToCourses()" style="margin-left:8px">Найти</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+              <div class="card" style="min-width:140px">50+ курсов</div>
+              <div class="card" style="min-width:140px">Преподаватели-практики</div>
+              <div class="card" style="min-width:140px">Сертификат</div>
+              <div class="card" style="min-width:140px">Гибкий график</div>
+            </div>
+          </div>
+
+          <aside class="card">
+            <h3 style="margin:0 0 8px">Популярный курс</h3>
+            <div style="font-weight:700">Основы веб программирования</div>
+            <p style="color:var(--muted);margin:8px 0">15 недель • Практический проект</p>
+            <button class="primary" onclick="openCourseModalSample()">Подробнее</button>
+          </aside>
+        </div>
+
+        <section style="margin-top:16px">
+          <h2>Наши направления</h2>
+          <div class="courses" id="homeCourses">
+            <!-- small previews (reuse course data in JS) -->
+          </div>
+        </section>
+      </section>
+
+      <!-- COURSES -->
+      <section id="courses">
+        <h1>Курсы</h1>
+        <div class="filters">
+          <button onclick="filterCourses('all')">Все</button>
+          <button onclick="filterCourses('web')">Веб</button>
+          <button onclick="filterCourses('python')">Python</button>
+          <button onclick="filterCourses('js')">JavaScript</button>
+          <button onclick="filterCourses('tech')">Технологии</button>
+        </div>
+
+        <div class="courses" id="coursesGrid">
+          <!-- courses filled by JS -->
+        </div>
+      </section>
+
+      <!-- TEACHERS -->
+      <section id="teachers">
+        <h1>Преподаватели</h1>
+        <div class="teachers" id="teachersGrid">
+          <!-- filled by JS -->
+        </div>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section id="schedule">
+        <h1>Расписание (15 недель)</h1>
+        <div class="tabs" id="scheduleTabs">
+          <!-- buttons by JS -->
+        </div>
+        <div id="scheduleTables">
+          <!-- tables by JS -->
+        </div>
+        <div style="text-align:center;margin-top:12px">
+          <button class="primary" id="highlightWeek">Показать текущую неделю</button>
+          <button class="primary" id="downloadPDF">Скачать расписание в PDF</button>
+        </div>
+      </section>
+
+      <!-- AUTH -->
+      <section id="auth">
+        <h1>Вход / Регистрация</h1>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:320px" class="card">
+            <div style="display:flex;gap:8px;margin-bottom:12px">
+              <button class="tab-btn active" data-tab="login">Вход</button>
+              <button class="tab-btn" data-tab="register">Регистрация</button>
+            </div>
+
+            <form id="loginForm">
+              <input type="email" id="loginEmail" placeholder="Email">
+              <input type="password" id="loginPassword" placeholder="Пароль" style="margin-top:8px">
+              <div style="color:#f87171;margin-top:8px" id="loginError"></div>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button type="button" class="primary" id="loginBtn">Войти</button>
+                <button type="button" class="" id="forgotBtn">Забыли пароль?</button>
+              </div>
+            </form>
+
+            <form id="registerForm" style="display:none;margin-top:12px">
+              <input id="rName" placeholder="Имя">
+              <input id="rEmail" placeholder="Email" style="margin-top:8px">
+              <input id="rPassword" type="password" placeholder="Пароль" style="margin-top:8px">
+              <input id="rConfirm" type="password" placeholder="Подтвердите пароль" style="margin-top:8px">
+              <div style="color:#f87171;margin-top:8px" id="registerError"></div>
+              <button type="button" class="primary" id="registerBtn" style="margin-top:8px">Зарегистрироваться</button>
+            </form>
+          </div>
+
+          <aside style="width:320px" class="card">
+            <h3>Преимущества</h3>
+            <ul style="color:var(--muted);padding-left:18px">
+              <li>Сертификат по окончанию</li>
+              <li>Персональные наставники</li>
+              <li>Проектная работа</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CONTACTS -->
+      <section id="contacts">
+        <h1>Контакты</h1>
+        <div class="grid-2">
+          <div>
+            <div class="card">
+              <p><strong>Адрес:</strong> ул. Братьев Жубановых, 302А, Актобе, Казахстан</p>
+              <p><strong>Телефон:</strong> +7 (7132) 97‑40‑82, +7 (7132) 52‑36‑00</p>
+              <p><strong>E‑mail:</strong> info@bu.edu.kz</p>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h3>Напишите нам</h3>
+              <input id="cName" placeholder="Ваше имя">
+              <input id="cEmail" placeholder="Email" style="margin-top:8px">
+              <textarea id="cMessage" rows="5" placeholder="Сообщение" style="margin-top:8px"></textarea>
+              <button class="primary" id="sendContact" style="margin-top:8px">Отправить</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="height:100%">
+              <div id="yaMap" style="width:100%;height:400px;border-radius:10px;overflow:hidden"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:700">OnlineCampus</div>
+          <div style="color:var(--muted);font-size:13px">© 2025 — все права защищены</div>
+        </div>
+        <div style="color:var(--muted);font-size:13px">Связаться: hello@onlinecampus.example</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Course modal (simple) -->
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);">
+    <div style="background:#071126;padding:18px;border-radius:10px;max-width:720px;width:94%">
+      <button onclick="closeModal()" style="float:right;background:transparent;border:0;color:var(--muted);font-size:18px">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Yandex Maps API -->
+  <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+
+  <script>
+    /* ---------- DATA ---------- */
+    const COURSES = [
+      {id:1,category:'web',title:'Основы веб программирования',weeks:15,desc:'HTML, CSS, основы JavaScript'},
+      {id:2,category:'web',title:'Введение в веб языки программирования',weeks:15,desc:'HTML, CSS, введение в JS и Python'},
+      {id:3,category:'tech',title:'Технология программирования',weeks:15,desc:'Алгоритмы, ООП, проектирование кода'},
+      {id:4,category:'python',title:'Основы Python',weeks:15,desc:'Синтаксис, структуры данных, проекты'},
+      {id:5,category:'js',title:'Основы JavaScript',weeks:15,desc:'Синтаксис, DOM, события, API'}
+    ];
+
+    const TEACHERS = [
+      {name:'Алексей Иванов',subject:'Основы веб-программирования',email:'alexey@onlinecampus.kz',img:'https://images.unsplash.com/photo-1603415526960-f7e0328b29d6?w=800&q=60&auto=format&fit=crop'},
+      {name:'Марина Ким',subject:'Основы Python',email:'marina@onlinecampus.kz',img:'https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=800&q=60&auto=format&fit=crop'},
+      {name:'Дмитрий Орлов',subject:'Основы JavaScript',email:'dmitry@onlinecampus.kz',img:'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=800&q=60&auto=format&fit=crop'},
+      {name:'Айгуль Тлеуова',subject:'Технология программирования',email:'aigul@onlinecampus.kz',img:'https://images.unsplash.com/photo-1590650046871-92c887180603?w=800&q=60&auto=format&fit=crop'}
+    ];
+
+    const SCHEDULE = {
+      web:[
+        'Введение в веб-разработку','HTML: структура страницы','CSS: основы оформления','Работа с формами','Мультимедиа и адаптивность','Семантика и SEO','Практика: верстка макета','Фреймворки CSS (Bootstrap)','Адаптивный дизайн','Работа с Git и GitHub','Проектная работа: сайт-визитка','Кроссбраузерность','Оптимизация и публикация','Подготовка к защите проекта','Итоговая защита'
+      ],
+      intro:[
+        'История и развитие веб-языков','HTML и его структура','CSS основы','Введение в JavaScript','Типы данных и переменные','Условные конструкции и циклы','Функции и область видимости','DOM: работа со структурой страницы','События и обработчики','Асинхронность и API','Работа с JSON','Практическое мини-приложение','Проектирование веб-сервисов','Безопасность веб-приложений','Финальная защита'
+      ],
+      tech:[
+        'Основы проектирования программ','Алгоритмы и блок-схемы','Принципы структурного программирования','Модульное программирование','ООП: классы и объекты','Инкапсуляция, наследование, полиморфизм','Обработка ошибок','Файловые операции','Работа с базами данных','Архитектура клиент-сервер','Проектная работа: мини-программа','Тестирование и отладка','Оптимизация производительности','Подготовка к защите проекта','Финальная защита'
+      ],
+      python:[
+        'Знакомство с Python','Типы данных и переменные','Условные операторы','Циклы for и while','Функции и модули','Структуры данных (списки, кортежи)','Словари и множества','Работа с файлами','Исключения и обработка ошибок','ООП в Python','Работа с библиотеками (numpy, pandas)','Парсинг данных','Проект: анализ данных','Оптимизация кода','Итоговая работа'
+      ],
+      js:[
+        'Введение в JavaScript','Типы данных и переменные','Операторы и условия','Циклы и массивы','Функции и стрелочные функции','Объекты','DOM и работа с элементами','События и слушатели','Работа с API','Асинхронность: async/await','Модули и импорт','Работа с localStorage','Проект: To-Do приложение','Отладка и тестирование','Финальная защита проекта'
+      ]
+    };
+
+    /* ---------- INIT UI POPULATION ---------- */
+    function init(){
+      // populate home courses and courses page
+      const homeEl=document.getElementById('homeCourses');
+      const grid=document.getElementById('coursesGrid');
+      COURSES.forEach(c=>{
+        const el=document.createElement('article'); el.className='course';
+        el.innerHTML=`<img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=60&auto=format&fit=crop" alt="${c.title}"><h3>${c.title}</h3><div class='meta'><span>${c.weeks} недель</span><span>${c.desc}</span></div><div style='margin-top:8px'><button class='primary' onclick='openCourse(${c.id})'>Подробнее</button></div>`;
+        grid.appendChild(el);
+        // home small card
+        const small=document.createElement('div'); small.className='course'; small.style.padding='10px'; small.innerHTML=`<h4 style='margin:6px 0'>${c.title}</h4><div style='color:var(--muted)'>${c.desc}</div>`;
+        homeEl.appendChild(small);
+      });
+
+      // teachers
+      const tgrid=document.getElementById('teachersGrid');
+      TEACHERS.forEach(t=>{
+        const el=document.createElement('article'); el.className='teacher';
+        el.innerHTML=`<img src='${t.img}' alt='${t.name}'><h3>${t.name}</h3><p style='font-weight:700'>${t.subject}</p><p style='color:var(--muted)'>${t.email}</p>`;
+        tgrid.appendChild(el);
+      });
+
+      // schedule tabs
+      const tabsEl=document.getElementById('scheduleTabs');
+      const tablesEl=document.getElementById('scheduleTables');
+      const mapOfKeys=[['web','Основы веб-программирования'],['intro','Введение в веб-языки программирования'],['tech','Технология программирования'],['python','Основы Python'],['js','Основы JavaScript']];
+      mapOfKeys.forEach(([key,label],i)=>{
+        const b=document.createElement('button'); b.className='tab-btn'; b.textContent=label; b.dataset.tab=key; if(i===0) b.classList.add('active');
+        b.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); showSchedule(key)});
+        tabsEl.appendChild(b);
+
+        const tbl=document.createElement('table'); tbl.dataset.tab=key; tbl.style.display=(i===0?'table':'none');
+        let html='<tr><th>Неделя</th><th>Тема</th></tr>';
+        const arr=SCHEDULE[key];
+        arr.forEach((topic,idx)=>{html+=`<tr><td>${idx+1}</td><td>${topic}</td></tr>`});
+        tbl.innerHTML=html; tablesEl.appendChild(tbl);
+      });
+
+      // nav buttons
+      document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{openSection(b.dataset.section)}));
+
+      // auth tabs
+      document.querySelectorAll('.tab-btn').forEach(tb=>tb.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));tb.classList.add('active');}));
+      document.querySelector('[data-tab="login"]').addEventListener('click',()=>{document.getElementById('loginForm').style.display='block';document.getElementById('registerForm').style.display='none'});
+      document.querySelector('[data-tab="register"]').addEventListener('click',()=>{document.getElementById('loginForm').style.display='none';document.getElementById('registerForm').style.display='block'});
+
+      // default map init
+      initMap();
+    }
+
+    /* ---------- NAVIGATION ---------- */
+    function openSection(id){
+      document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav .nav-btn').forEach(b=>b.classList.remove('active'));
+      const activeNav=document.querySelector(`nav .nav-btn[data-section='${id}']`);
+      if(activeNav) activeNav.classList.add('active');
+      // if moved to courses, focus search
+      if(id==='courses') document.getElementById('globalSearch').focus();
+    }
+
+    function goToCourses(){ openSection('courses'); const q=document.getElementById('globalSearch').value.trim().toLowerCase(); if(q) filterCourses(q); }
+
+    /* ---------- COURSES ---------- */
+    function filterCourses(cat){
+      const grid=document.getElementById('coursesGrid');
+      const items=grid.querySelectorAll('.course');
+      items.forEach((it,idx)=>{
+        const data=COURSES[idx];
+        if(cat==='all' || data.category===cat || (typeof cat==='string' && data.title.toLowerCase().includes(cat))) it.style.display='block'; else it.style.display='none';
+      });
+    }
+
+    function openCourse(id){
+      const c=COURSES.find(x=>x.id===id);
+      if(!c) return;
+      const modal=document.getElementById('modal');
+      const cont=document.getElementById('modalContent');
+      cont.innerHTML=`<h2 style='margin-top:0'>${c.title}</h2><p style='color:var(--muted)'>${c.weeks} недель — ${c.desc}</p><p style='margin-top:8px'>Программа по неделям:</p><ol>${(SCHEDULE[c.category]||SCHEDULE['web']).map(t=>`<li>${t}</li>`).join('')}</ol><div style='margin-top:10px'><button class='primary' onclick='enroll(${c.id})'>Записаться</button> <button onclick='closeModal()' style='margin-left:8px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted)'>Закрыть</button></div>`;
+      modal.style.display='flex';
+    }
+    function openCourseModalSample(){ openCourse(1); }
+    function closeModal(){ document.getElementById('modal').style.display='none'; }
+    function enroll(id){ closeModal(); alert('Вы записались на курс (симуляция).'); }
+
+    /* ---------- SCHEDULE ---------- */
+    function showSchedule(key){ document.querySelectorAll('#scheduleTables table').forEach(t=>t.style.display=(t.dataset.tab===key?'table':'none')); }
+
+    document.getElementById('highlightWeek')?.addEventListener('click',()=>{
+      // determine small heuristic current week: 1..15 based on month/day (simple)
+      const today=new Date();
+      const week = ((Math.floor((today.getDate()-1)/7)+1-1) % 15) + 1; // pseudo-week
+      document.querySelectorAll('#scheduleTables table tr').forEach(r=>r.classList.remove('current'));
+      const activeTable=document.querySelector('#scheduleTables table[style*="display: table"]') || document.querySelector('#scheduleTables table');
+      if(activeTable){ const rows=activeTable.querySelectorAll('tr'); if(rows[week]) rows[week].classList.add('current'); }
+    });
+
+    document.getElementById('downloadPDF')?.addEventListener('click',()=>{
+      alert('Скачивание PDF будет добавлено позже.');
+    });
+
+    /* ---------- AUTH VALIDATION ---------- */
+    document.getElementById('loginBtn')?.addEventListener('click',()=>{
+      const email=document.getElementById('loginEmail').value.trim(); const pass=document.getElementById('loginPassword').value.trim(); const err=document.getElementById('loginError'); err.textContent='';
+      if(!email||!pass){ err.textContent='Пожалуйста, заполните все поля.'; return; }
+      if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){ err.textContent='Некорректный email.'; return; }
+      alert('Успешный вход (симуляция).');
+    });
+
+    document.getElementById('registerBtn')?.addEventListener('click',()=>{
+      const name=document.getElementById('rName').value.trim(); const email=document.getElementById('rEmail').value.trim(); const pass=document.getElementById('rPassword').value.trim(); const confirm=document.getElementById('rConfirm').value.trim(); const err=document.getElementById('registerError'); err.textContent='';
+      if(!name||!email||!pass||!confirm){ err.textContent='Пожалуйста, заполните все поля.'; return; }
+      if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){ err.textContent='Некорректный email.'; return; }
+      if(pass.length<6){ err.textContent='Пароль должен быть не менее 6 символов.'; return; }
+      if(pass!==confirm){ err.textContent='Пароли не совпадают.'; return; }
+      alert('Регистрация успешна (симуляция).');
+    });
+
+    /* ---------- CONTACTS ---------- */
+    document.getElementById('sendContact')?.addEventListener('click',()=>{
+      const n=document.getElementById('cName').value.trim(); const e=document.getElementById('cEmail').value.trim(); const m=document.getElementById('cMessage').value.trim();
+      if(!n||!e||!m){ alert('Пожалуйста, заполните все поля.'); return; }
+      alert('Спасибо за сообщение, ' + n + '! (симуляция)'); document.getElementById('cName').value=''; document.getElementById('cEmail').value=''; document.getElementById('cMessage').value='';
+    });
+
+    /* ---------- MAP ---------- */
+    function initMap(){
+      try{
+        ymaps.ready(()=>{
+          const map = new ymaps.Map('yaMap', { center: [50.291,57.166], zoom: 14 });
+          const placemark = new ymaps.Placemark([50.291,57.166], { balloonContent: 'Баишев университет\nул. Братьев Жубановых, 302А' });
+          map.geoObjects.add(placemark);
+        });
+      }catch(e){ console.warn('Yandex maps init failed',e); }
+    }
+
+    /* ---------- UTIL ---------- */
+    // activate initial section buttons
+    document.addEventListener('DOMContentLoaded',()=>{ init();
+      // wire nav highlight
+      document.querySelectorAll('nav .nav-btn').forEach(b=>{ if(b.dataset.section==='home') b.classList.add('active'); });
+    });
+  </script>
+</body>
+</html>

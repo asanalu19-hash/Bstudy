@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OnlineCampus — Расписание</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      color-scheme: dark;
+      color:#e6eef8;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#071021);min-height:100vh;line-height:1.45}
+    .container{max-width:1200px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav{display:flex;gap:14px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+    nav a:hover{color:white;background:var(--glass)}
+
+    h1{text-align:center;margin:20px 0}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+    .tab-btn{background:var(--card);border:1px solid rgba(255,255,255,0.1);padding:8px 14px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .tab-btn.active{background:var(--accent);color:white}
+
+    table{width:100%;border-collapse:collapse;margin-top:16px}
+    th,td{border:1px solid rgba(255,255,255,0.08);padding:8px;text-align:left}
+    th{background:var(--glass)}
+    tr.current{background:rgba(124,58,237,0.2)}
+    .buttons{text-align:center;margin:18px 0}
+    button{background:var(--accent);border:none;padding:10px 16px;border-radius:8px;color:white;cursor:pointer}
+    button:hover{opacity:0.9}
+    footer{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">OC</div>
+        <div>
+          <div style="font-weight:700">OnlineCampus</div>
+          <div style="font-size:12px;color:var(--muted)">Дистанционное обучение</div>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="teachers.html">Преподаватели</a>
+        <a href="schedule.html">Расписание</a>
+        <a href="register.html">Регистрация</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Расписание занятий</h1>
+      <div class="tabs">
+        <div class="tab-btn active" data-tab="web">Основы веб-программирования</div>
+        <div class="tab-btn" data-tab="intro">Введение в веб-языки программирования</div>
+        <div class="tab-btn" data-tab="tech">Технология программирования</div>
+        <div class="tab-btn" data-tab="python">Основы Python</div>
+        <div class="tab-btn" data-tab="js">Основы JavaScript</div>
+      </div>
+
+      <div id="tables">
+        <table data-tab="web">
+          <tr><th>Неделя</th><th>Тема</th></tr>
+          <tr><td>1</td><td>Введение в веб-разработку</td></tr>
+          <tr><td>2</td><td>HTML: структура страницы</td></tr>
+          <tr><td>3</td><td>CSS: основы оформления</td></tr>
+          <tr><td>4</td><td>Работа с формами</td></tr>
+          <tr><td>5</td><td>Мультимедиа и адаптивность</td></tr>
+          <tr><td>6</td><td>Семантика и SEO основы</td></tr>
+          <tr><td>7</td><td>Практика: верстка макета</td></tr>
+          <tr><td>8</td><td>Фреймворки CSS (Bootstrap)</td></tr>
+          <tr><td>9</td><td>Адаптивный дизайн</td></tr>
+          <tr><td>10</td><td>Работа с Git и GitHub</td></tr>
+          <tr><td>11</td><td>Проектная работа: сайт-визитка</td></tr>
+          <tr><td>12</td><td>Кроссбраузерность</td></tr>
+          <tr><td>13</td><td>Оптимизация и публикация</td></tr>
+          <tr><td>14</td><td>Подготовка к защите проекта</td></tr>
+          <tr><td>15</td><td>Итоговая защита</td></tr>
+        </table>
+
+        <table data-tab="intro" style="display:none">
+          <tr><th>Неделя</th><th>Тема</th></tr>
+          <tr><td>1</td><td>История и развитие веб-языков</td></tr>
+          <tr><td>2</td><td>HTML и его структура</td></tr>
+          <tr><td>3</td><td>CSS основы</td></tr>
+          <tr><td>4</td><td>Введение в JavaScript</td></tr>
+          <tr><td>5</td><td>Типы данных и переменные</td></tr>
+          <tr><td>6</td><td>Условные конструкции и циклы</td></tr>
+          <tr><td>7</td><td>Функции и область видимости</td></tr>
+          <tr><td>8</td><td>DOM: работа со структурой страницы</td></tr>
+          <tr><td>9</td><td>События и обработчики</td></tr>
+          <tr><td>10</td><td>Асинхронность и API</td></tr>
+          <tr><td>11</td><td>Работа с JSON</td></tr>
+          <tr><td>12</td><td>Практическое мини-приложение</td></tr>
+          <tr><td>13</td><td>Проектирование веб-сервисов</td></tr>
+          <tr><td>14</td><td>Безопасность веб-приложений</td></tr>
+          <tr><td>15</td><td>Финальная защита</td></tr>
+        </table>
+
+        <table data-tab="tech" style="display:none">
+          <tr><th>Неделя</th><th>Тема</th></tr>
+          <tr><td>1</td><td>Основы проектирования программ</td></tr>
+          <tr><td>2</td><td>Алгоритмы и блок-схемы</td></tr>
+          <tr><td>3</td><td>Принципы структурного программирования</td></tr>
+          <tr><td>4</td><td>Модульное программирование</td></tr>
+          <tr><td>5</td><td>ООП: классы и объекты</td></tr>
+          <tr><td>6</td><td>Инкапсуляция, наследование, полиморфизм</td></tr>
+          <tr><td>7</td><td>Обработка ошибок</td></tr>
+          <tr><td>8</td><td>Файловые операции</td></tr>
+          <tr><td>9</td><td>Работа с базами данных</td></tr>
+          <tr><td>10</td><td>Архитектура клиент-сервер</td></tr>
+          <tr><td>11</td><td>Проектная работа: мини-программа</td></tr>
+          <tr><td>12</td><td>Тестирование и отладка</td></tr>
+          <tr><td>13</td><td>Оптимизация производительности</td></tr>
+          <tr><td>14</td><td>Подготовка к защите проекта</td></tr>
+          <tr><td>15</td><td>Финальная защита</td></tr>
+        </table>
+
+        <table data-tab="python" style="display:none">
+          <tr><th>Неделя</th><th>Тема</th></tr>
+          <tr><td>1</td><td>Знакомство с Python</td></tr>
+          <tr><td>2</td><td>Типы данных и переменные</td></tr>
+          <tr><td>3</td><td>Условные операторы</td></tr>
+          <tr><td>4</td><td>Циклы for и while</td></tr>
+          <tr><td>5</td><td>Функции и модули</td></tr>
+          <tr><td>6</td><td>Структуры данных (списки, кортежи)</td></tr>
+          <tr><td>7</td><td>Словари и множества</td></tr>
+          <tr><td>8</td><td>Работа с файлами</td></tr>
+          <tr><td>9</td><td>Исключения и обработка ошибок</td></tr>
+          <tr><td>10</td><td>ООП в Python</td></tr>
+          <tr><td>11</td><td>Работа с библиотеками (numpy, pandas)</td></tr>
+          <tr><td>12</td><td>Парсинг данных</td></tr>
+          <tr><td>13</td><td>Проект: анализ данных</td></tr>
+          <tr><td>14</td><td>Оптимизация кода</td></tr>
+          <tr><td>15</td><td>Итоговая работа</td></tr>
+        </table>
+
+        <table data-tab="js" style="display:none">
+          <tr><th>Неделя</th><th>Тема</th></tr>
+          <tr><td>1</td><td>Введение в JavaScript</td></tr>
+          <tr><td>2</td><td>Типы данных и переменные</td></tr>
+          <tr><td>3</td><td>Операторы и условия</td></tr>
+          <tr><td>4</td><td>Циклы и массивы</td></tr>
+          <tr><td>5</td><td>Функции и стрелочные функции</td></tr>
+          <tr><td>6</td><td>Объекты</td></tr>
+          <tr><td>7</td><td>DOM и работа с элементами</td></tr>
+          <tr><td>8</td><td>События и слушатели</td></tr>
+          <tr><td>9</td><td>Работа с API</td></tr>
+          <tr><td>10</td><td>Асинхронность: async/await</td></tr>
+          <tr><td>11</td><td>Модули и импорт</td></tr>
+          <tr><td>12</td><td>Работа с localStorage</td></tr>
+          <tr><td>13</td><td>Проект: To-Do приложение</td></tr>
+          <tr><td>14</td><td>Отладка и тестирование</td></tr>
+          <tr><td>15</td><td>Финальная защита проекта</td></tr>
+        </table>
+      </div>
+
+      <div class="buttons">
+        <button id="highlightWeek">Показать текущую неделю</button>
+        <button id="downloadPDF">Скачать расписание в PDF</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2025 OnlineCampus — Расписание 15-недельных курсов</p>
+    </footer>
+  </div>
+
+  <script>
+    const tabs=document.querySelectorAll('.tab-btn');
+    const tables=document.querySelectorAll('table');
+    tabs.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        tabs.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab=btn.getAttribute('data-tab');
+        tables.forEach(t=>t.style.display=t.getAttribute('data-tab')===tab?'table':'none');
+      });
+    });
+
+    document.getElementById('highlightWeek').addEventListener('click',()=>{
+      const week=(new Date().getWeekNumber?new Date().getWeekNumber():new Date().getDate()%15)||1;
+      document.querySelectorAll('tr').forEach(tr=>tr.classList.remove('current'));
+      const active=document.querySelector('table:not([style*="display: none"])');
+      const rows=active.querySelectorAll('tr');
+      if(rows[week]) rows[week].classList.add('current');
+    });
+
+    document.getElementById('downloadPDF').addEventListener('click',()=>{
+      alert('Функция скачивания в PDF будет добавлена позже.');
+    });
+  </script>
+</body>
+</html>

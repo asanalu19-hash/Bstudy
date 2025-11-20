@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OnlineCampus — Регистрация и Вход</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --glass:rgba(255,255,255,0.04);
+      color-scheme:dark;
+      color:#e6eef8;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    }
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#071021);min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .container{max-width:420px;width:100%;background:var(--card);padding:24px;border-radius:16px;box-shadow:0 0 20px rgba(0,0,0,0.4)}
+    h1{text-align:center;margin-bottom:20px}
+    .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:16px}
+    .tab-btn{flex:1;text-align:center;padding:10px;border-radius:10px;background:var(--glass);cursor:pointer;color:var(--muted)}
+    .tab-btn.active{background:var(--accent);color:white}
+    form{display:none;flex-direction:column;gap:10px}
+    form.active{display:flex}
+    input{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:var(--bg);color:white}
+    input:focus{outline:none;border-color:var(--accent)}
+    button{padding:10px;border:none;border-radius:8px;background:var(--accent);color:white;cursor:pointer;margin-top:6px}
+    button:hover{opacity:0.9}
+    .error{color:#f87171;font-size:13px;min-height:18px}
+    .link{text-align:center;margin-top:10px;color:var(--muted);font-size:14px;cursor:pointer}
+    .link:hover{color:white;text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>OnlineCampus</h1>
+    <div class="tabs">
+      <div class="tab-btn active" data-tab="login">Вход</div>
+      <div class="tab-btn" data-tab="register">Регистрация</div>
+    </div>
+
+    <form id="loginForm" class="active">
+      <input type="email" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPassword" placeholder="Пароль">
+      <div class="error" id="loginError"></div>
+      <button type="button" id="loginBtn">Войти</button>
+      <div class="link">Забыли пароль?</div>
+    </form>
+
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Имя">
+      <input type="email" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Пароль">
+      <input type="password" id="confirm" placeholder="Подтвердите пароль">
+      <div class="error" id="registerError"></div>
+      <button type="button" id="registerBtn">Зарегистрироваться</button>
+    </form>
+  </div>
+
+  <script>
+    const tabs=document.querySelectorAll('.tab-btn');
+    const forms=document.querySelectorAll('form');
+    tabs.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        tabs.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab=btn.getAttribute('data-tab');
+        forms.forEach(f=>f.classList.remove('active'));
+        document.getElementById(tab+'Form').classList.add('active');
+      });
+    });
+
+    const loginBtn=document.getElementById('loginBtn');
+    const registerBtn=document.getElementById('registerBtn');
+
+    loginBtn.addEventListener('click',()=>{
+      const email=document.getElementById('loginEmail').value.trim();
+      const pass=document.getElementById('loginPassword').value.trim();
+      const error=document.getElementById('loginError');
+      error.textContent='';
+      if(!email||!pass){error.textContent='Пожалуйста, заполните все поля.';return;}
+      if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){error.textContent='Некорректный формат email.';return;}
+      alert('Добро пожаловать обратно!');
+    });
+
+    registerBtn.addEventListener('click',()=>{
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const pass=document.getElementById('password').value.trim();
+      const confirm=document.getElementById('confirm').value.trim();
+      const error=document.getElementById('registerError');
+      error.textContent='';
+      if(!name||!email||!pass||!confirm){error.textContent='Пожалуйста, заполните все поля.';return;}
+      if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){error.textContent='Некорректный email.';return;}
+      if(pass.length<6){error.textContent='Пароль должен содержать минимум 6 символов.';return;}
+      if(pass!==confirm){error.textContent='Пароли не совпадают.';return;}
+      alert('Регистрация прошла успешно!');
+    });
+  </script>
+</body>
+</html>
